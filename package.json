@@ -39,7 +39,7 @@
     "@remotion/transitions": "4.0.487",
     "@remotion/zod-types": "4.0.487",
     "react": "19.2.3",
-    "react-dom": "19.2.3",
+    "react-dom": "19.2.7",
     "remotion": "4.0.487",
     "zod": "4.3.6"
   },
