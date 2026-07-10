@@ -1,0 +1,9 @@
+services:
+  render:
+    build:
+      context: .
+    init: true
+    volumes:
+      - ./out:/app/out
+    security_opt:
+      - no-new-privileges:true

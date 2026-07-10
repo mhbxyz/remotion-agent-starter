@@ -1,0 +1,16 @@
+node_modules/
+build/
+coverage/
+out/*
+!out/.gitkeep
+generated/*
+!generated/.gitkeep
+media/originals/*
+!media/originals/.gitkeep
+public/media/*
+!public/media/.gitkeep
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store

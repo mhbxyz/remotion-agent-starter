@@ -1,0 +1,244 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {"type": "string"},
+    "schemaVersion": {"type": "number", "const": 1},
+    "id": {"type": "string", "pattern": "^[a-zA-Z0-9-]+$"},
+    "compositionId": {
+      "type": "string",
+      "enum": ["Edit-Landscape", "Edit-Portrait", "Edit-Square"]
+    },
+    "format": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "default": 1920,
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 7680
+        },
+        "height": {
+          "default": 1080,
+          "type": "integer",
+          "minimum": 240,
+          "maximum": 7680
+        },
+        "fps": {"default": 30, "type": "integer", "minimum": 1, "maximum": 120}
+      },
+      "required": ["width", "height", "fps"],
+      "additionalProperties": false
+    },
+    "theme": {
+      "default": "midnight",
+      "type": "string",
+      "enum": ["midnight", "paper"]
+    },
+    "assets": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-zA-Z0-9-]+$"},
+          "type": {"type": "string", "enum": ["video", "audio", "image"]},
+          "src": {"type": "string", "minLength": 1},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        },
+        "required": ["id", "type", "src"],
+        "additionalProperties": false
+      }
+    },
+    "audioTracks": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "assetId": {"type": "string"},
+          "startAt": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "trimBefore": {
+            "default": 0,
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "volume": {
+            "default": 1,
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationInFrames": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          }
+        },
+        "required": ["assetId", "startAt", "trimBefore", "volume"],
+        "additionalProperties": false
+      }
+    },
+    "scenes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-zA-Z0-9-]+$"},
+              "durationInFrames": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 216000
+              },
+              "transitionOut": {
+                "type": "object",
+                "properties": {
+                  "type": {"type": "string", "enum": ["fade", "slide"]},
+                  "durationInFrames": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 120
+                  }
+                },
+                "required": ["type", "durationInFrames"],
+                "additionalProperties": false
+              },
+              "type": {"type": "string", "const": "title"},
+              "eyebrow": {"type": "string", "maxLength": 100},
+              "title": {"type": "string", "minLength": 1, "maxLength": 240},
+              "subtitle": {"type": "string", "maxLength": 500},
+              "accentColor": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"}
+            },
+            "required": ["id", "durationInFrames", "type", "title"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-zA-Z0-9-]+$"},
+              "durationInFrames": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 216000
+              },
+              "transitionOut": {
+                "type": "object",
+                "properties": {
+                  "type": {"type": "string", "enum": ["fade", "slide"]},
+                  "durationInFrames": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 120
+                  }
+                },
+                "required": ["type", "durationInFrames"],
+                "additionalProperties": false
+              },
+              "type": {"type": "string", "const": "quote"},
+              "quote": {"type": "string", "minLength": 1, "maxLength": 600},
+              "attribution": {"type": "string", "maxLength": 160}
+            },
+            "required": ["id", "durationInFrames", "type", "quote"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string", "pattern": "^[a-zA-Z0-9-]+$"},
+              "durationInFrames": {
+                "type": "integer",
+                "exclusiveMinimum": 0,
+                "maximum": 216000
+              },
+              "transitionOut": {
+                "type": "object",
+                "properties": {
+                  "type": {"type": "string", "enum": ["fade", "slide"]},
+                  "durationInFrames": {
+                    "type": "integer",
+                    "exclusiveMinimum": 0,
+                    "maximum": 120
+                  }
+                },
+                "required": ["type", "durationInFrames"],
+                "additionalProperties": false
+              },
+              "type": {"type": "string", "const": "media"},
+              "assetId": {"type": "string"},
+              "fit": {
+                "default": "cover",
+                "type": "string",
+                "enum": ["cover", "contain"]
+              },
+              "trimBefore": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "muted": {"default": false, "type": "boolean"},
+              "title": {"type": "string", "maxLength": 240},
+              "captions": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 500
+                    },
+                    "startFrame": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "endFrame": {
+                      "type": "integer",
+                      "exclusiveMinimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": ["text", "startFrame", "endFrame"],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "durationInFrames",
+              "type",
+              "assetId",
+              "fit",
+              "trimBefore",
+              "muted",
+              "captions"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "compositionId",
+    "format",
+    "theme",
+    "assets",
+    "audioTracks",
+    "scenes"
+  ],
+  "additionalProperties": false,
+  "$id": "video-project.schema.json"
+}

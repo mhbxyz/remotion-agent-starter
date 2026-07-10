@@ -1,0 +1,47 @@
+name: Validate
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Validate project
+        run: npm run check
+
+      - name: Install Remotion browser
+        run: npx --no-install remotion browser ensure
+
+      - name: Render smoke still
+        run: npm run test:smoke
+
+      - name: Upload smoke still
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-still
+          path: out/smoke.png
+          if-no-files-found: ignore
+          retention-days: 7

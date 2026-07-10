@@ -1,0 +1,51 @@
+name: Render release
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+          lfs: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Remotion browser
+        run: npx --no-install remotion browser ensure
+
+      - name: Render example video
+        run: npm run video:render -- --project projects/example/project.video.json --out out/example.mp4
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: example-video
+          path: out/example.mp4
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Attach video to GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: out/example.mp4
+          fail_on_unmatched_files: true

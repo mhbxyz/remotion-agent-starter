@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "protocolVersion": {"type": "number", "const": 1},
+    "ok": {"type": "boolean"},
+    "command": {"type": "string"},
+    "data": {},
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {"type": "string"},
+        "message": {"type": "string"},
+        "instancePath": {"type": "string"}
+      },
+      "required": ["code", "message"],
+      "additionalProperties": false
+    },
+    "diagnostics": {"type": "array", "items": {"type": "string"}}
+  },
+  "required": ["protocolVersion", "ok", "command", "diagnostics"],
+  "additionalProperties": false,
+  "$id": "command-result.schema.json"
+}

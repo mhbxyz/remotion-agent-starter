@@ -1,0 +1,57 @@
+{
+  "name": "remotion-agent-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI-harness-agnostic starter for deterministic video production with Remotion",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24 <27"
+  },
+  "scripts": {
+    "dev": "remotion studio src/index.ts",
+    "bundle": "remotion bundle src/index.ts",
+    "setup": "tsx tools/setup.ts",
+    "fixtures:generate": "tsx tools/generate-fixtures.ts",
+    "schemas:generate": "tsx tools/generate-schemas.ts",
+    "schemas:check": "tsx tools/generate-schemas.ts --check",
+    "video": "tsx tools/video-cli.ts",
+    "video:inspect": "tsx tools/video-cli.ts inspect",
+    "video:validate": "tsx tools/video-cli.ts validate",
+    "video:still": "tsx tools/video-cli.ts still",
+    "video:render": "tsx tools/video-cli.ts render",
+    "media:ingest": "tsx tools/ingest-media.ts",
+    "media:probe": "tsx tools/ingest-media.ts --probe-only",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "tsx tools/video-cli.ts still --project projects/example/project.video.json --frame 45 --out out/smoke.png",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run schemas:check && npm test"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.487",
+    "@remotion/cli": "4.0.487",
+    "@remotion/media": "4.0.487",
+    "@remotion/renderer": "4.0.487",
+    "@remotion/transitions": "4.0.487",
+    "@remotion/zod-types": "4.0.487",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.487",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@remotion/eslint-config-flat": "4.0.487",
+    "@types/node": "24.0.0",
+    "@types/react": "19.2.7",
+    "@types/react-dom": "19.2.3",
+    "eslint": "9.39.1",
+    "prettier": "3.8.1",
+    "tsx": "4.21.0",
+    "typescript": "5.9.3",
+    "vitest": "4.1.10"
+  }
+}
