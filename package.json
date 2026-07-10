@@ -49,7 +49,7 @@
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
     "eslint": "9.39.1",
-    "prettier": "3.8.1",
+    "prettier": "3.9.5",
     "tsx": "4.21.0",
     "typescript": "5.9.3",
     "vitest": "4.1.10"
