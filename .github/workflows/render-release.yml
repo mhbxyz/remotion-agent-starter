@@ -36,7 +36,7 @@ jobs:
         run: npm run video:render -- --project projects/example/project.video.json --out out/example.mp4
 
       - name: Upload rendered video
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: example-video
           path: out/example.mp4
